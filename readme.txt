@@ -3,7 +3,7 @@ Contributors: divydovy
 Tags: arweave, backup, decentralized, web3, permanent-storage
 Requires at least: 5.8
 Tested up to: 7.1
-Stable tag: 1.4.1
+Stable tag: 1.4.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -195,6 +195,9 @@ Part of the Arweave ecosystem, used for atomic asset registration. When content 
 * [AO / Arweave Privacy Policy](https://www.arweave.org/privacy)
 
 == Changelog ==
+
+= 1.4.2 =
+* Bulk upload: sign once per batch. One wallet signature authorises a temporary in-browser key (3 hours, this batch only) that signs the per-item publish attestations, replacing one wallet prompt per post and attachment. Attestations from batches use scheme `eip191-delegated-p256` and carry the wallet-signed delegation (`CLKT-Attestation-Delegation-*` tags). Single-post uploads are unchanged. x402 payment signatures are still per paid item.
 
 = 1.4.1 =
 * Bulk upload: one up-front approval for the whole batch instead of a confirm popup per paid item (browsers can auto-dismiss repeated dialogs, which failed items with "Upload cancelled before x402 payment signing").
