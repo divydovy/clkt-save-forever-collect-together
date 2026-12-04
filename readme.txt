@@ -196,6 +196,9 @@ Part of the Arweave ecosystem, used for atomic asset registration. When content 
 
 == Changelog ==
 
+= 1.4.3 =
+* Fix bulk uploads failing with "Tags are too large" (4096-byte cap). Batch attestations now sign a compact message and a shorter delegation, and drop a redundant tag, so batch tags are smaller than before.
+
 = 1.4.2 =
 * Bulk upload: sign once per batch. One wallet signature authorises a temporary in-browser key (3 hours, this batch only) that signs the per-item publish attestations, replacing one wallet prompt per post and attachment. Attestations from batches use scheme `eip191-delegated-p256` and carry the wallet-signed delegation (`CLKT-Attestation-Delegation-*` tags). Single-post uploads are unchanged. x402 payment signatures are still per paid item.
 
